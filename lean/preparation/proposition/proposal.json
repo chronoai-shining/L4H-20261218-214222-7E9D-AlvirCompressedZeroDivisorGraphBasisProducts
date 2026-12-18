@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $D$ be a unique factorization domain and $I$ an ideal of $D$. Let $\\Lambda$ be an arbitrary index set and $(n_\\alpha)_{\\alpha\\in\\Lambda}$ a family of nonzero elements of $D$",
+      "id": "domain-and-generators",
+      "lean_fragment": "  ∀ (D : Type u) [CommRing D] [IsDomain D] [UniqueFactorizationMonoid D]\n    (I : Ideal D) (ι : Type v) (n : ι → D) (B : Set D),\n    (∀ i : ι, n i ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$I=\\bigcup_{\\alpha\\in\\Lambda}(n_\\alpha)$ as a union of sets.",
+      "id": "principal-ideal-cover",
+      "lean_fragment": "    (∀ a : D, a ∈ I ↔ ∃ i : ι, n i ∣ a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The union is irredundant, meaning that $n_\\alpha\\mid n_\\beta$ implies $\\alpha=\\beta$.",
+      "id": "minimal-cover",
+      "lean_fragment": "    (∀ i j : ι, n i ∣ n j → i = j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B\\subseteq D$ contain exactly one representative of each associate class of elements $d\\notin I$ such that $d\\mid n_\\alpha$ for some $\\alpha\\in\\Lambda$, and no other elements.",
+      "id": "zero-divisor-basis",
+      "lean_fragment": "def Alvir.IsBasis {D : Type u} [CommRing D] {ι : Type v}\n    (I : Ideal D) (n : ι → D) (B : Set D) : Prop :=\n  (∀ d ∈ B, d ∉ I ∧ ∃ i : ι, d ∣ n i) ∧\n    (∀ d : D, d ∉ I → (∃ i : ι, d ∣ n i) → ∃ e ∈ B, Associated d e) ∧\n    (∀ d ∈ B, ∀ e ∈ B, Associated d e → d = e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\phi:D\\to D/I$ be the quotient map and write $[a]$ for the annihilator class of $\\phi(a)$.",
+      "id": "quotient-annihilator",
+      "lean_fragment": "def Alvir.SameAnnihilator {D : Type u} [CommRing D] (I : Ideal D) (a b : D) : Prop :=\n  ∀ t : D, a * t ∈ I ↔ b * t ∈ I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal P_B$ be the set of all finite products of elements of $B$, with repetition allowed and the empty product equal to $1$.",
+      "id": "finite-products",
+      "lean_fragment": "      ∃ ds : List D, (∀ d ∈ ds, d ∈ B) ∧\n        Alvir.IsVertex I ds.prod ∧ Alvir.SameAnnihilator I a ds.prod) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex set is exactly\n$$\nV\\bigl(\\Gamma^C(D/I)\\bigr)=\\{[P]\\mid P\\in\\mathcal P_B,\\ P\\notin I,\\ \\exists t\\in D\\setminus I,\\ Pt\\in I\\}.\n$$",
+      "id": "vertex-set",
+      "lean_fragment": "    (∀ a : D, Alvir.IsVertex I a ↔\n      ∃ ds : List D, (∀ d ∈ ds, d ∈ B) ∧\n        Alvir.IsVertex I ds.prod ∧ Alvir.SameAnnihilator I a ds.prod) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every two products $P,Q\\in\\mathcal P_B$ whose classes are distinct vertices, $[P]$ and $[Q]$ are adjacent if and only if $n_\\alpha\\mid PQ$ in $D$ for some $\\alpha\\in\\Lambda$.",
+      "id": "adjacency",
+      "lean_fragment": "    (∀ ds bs : List D,\n      (∀ d ∈ ds, d ∈ B) → (∀ b ∈ bs, b ∈ B) →\n      Alvir.IsVertex I ds.prod → Alvir.IsVertex I bs.prod →\n      ¬ Alvir.SameAnnihilator I ds.prod bs.prod →\n      (ds.prod * bs.prod ∈ I ↔ ∃ i : ι, n i ∣ ds.prod * bs.prod))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-34f8726cc4dd0eaee6de5d0b74e488dfa084805f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the vertex equality and adjacency test together. It represents quotient classes by equality of annihilators tested on all lifts to the original domain and finite basis products by lists.",
+      "credit": "Rachael Alvir posed Conjecture 13 in Zero Divisor Graphs of Quotient Rings, arXiv:1508.02432v1, 10 August 2015, Section 4, page 7. Definition 2 gives the basis on that page. Alvir's Theorem 6 proves the principal-ideal construction on pages 4–5.",
+      "motivation": "Can a collection of principal ideals covering an ideal of a unique factorization domain be used to construct the compressed zero-divisor graph of its quotient? The vertex rule identifies the finite basis products that survive as classes. The edge rule reads adjacency from divisibility in the original domain.",
+      "statement": "For every choice of $D$, $I$, $(n_\\alpha)_{\\alpha\\in\\Lambda}$ and $B$ as in the assumptions, let $\\phi:D\\to D/I$ be the quotient map and write $[a]$ for the annihilator class of $\\phi(a)$. Let $\\mathcal P_B$ be the set of all finite products of elements of $B$, with repetition allowed and the empty product equal to $1$. Does the following vertex and edge description always hold?\n\nThe vertex set is exactly\n$$\nV\\bigl(\\Gamma^C(D/I)\\bigr)=\\{[P]\\mid P\\in\\mathcal P_B,\\ P\\notin I,\\ \\exists t\\in D\\setminus I,\\ Pt\\in I\\}.\n$$\nFor every two products $P,Q\\in\\mathcal P_B$ whose classes are distinct vertices, $[P]$ and $[Q]$ are adjacent if and only if $n_\\alpha\\mid PQ$ in $D$ for some $\\alpha\\in\\Lambda$.",
+      "title": "Alvir’s Conjecture 13 on basis products in compressed zero-divisor graphs"
+    },
+    "zh": {
+      "contribution": "Lean 命题同时刻画顶点集合与边。它在原整环中逐个检验乘法结果是否属于理想，以比较商环中的零化子，并用列表表示基元素的有限乘积。",
+      "credit": "Rachael Alvir 在《商环的零因子图》第一版（arXiv:1508.02432v1，2015 年 8 月 10 日）第 4 节第 7 页提出猜想 13，并在同页的定义 2 中定义零因子基。第 4 至 5 页的定理 6 给出了主理想情形的构造。",
+      "motivation": "能否用覆盖一个理想的主理想族，构造唯一分解整环的商环的压缩零因子图？顶点描述指出哪些基元素的有限乘积给出顶点，边的判据用原整环中的整除关系判断相邻。",
+      "statement": "对每组满足假设的 $D$、$I$、$(n_\\alpha)_{\\alpha\\in\\Lambda}$ 和 $B$，令 $\\phi:D\\to D/I$ 为商映射，用 $[a]$ 表示 $\\phi(a)$ 按零化子相等划分所得的等价类。令 $\\mathcal P_B$ 为 $B$ 中元素的所有有限乘积构成的集合，允许重复使用元素，空积为 $1$。以下顶点和边的描述是否总成立？\n\n顶点集合恰为\n$$\nV\\bigl(\\Gamma^C(D/I)\\bigr)=\\{[P]\\mid P\\in\\mathcal P_B,\\ P\\notin I,\\ \\exists t\\in D\\setminus I,\\ Pt\\in I\\}.\n$$\n对任意 $P,Q\\in\\mathcal P_B$，若 $[P]$ 和 $[Q]$ 是不同的顶点，则它们相邻当且仅当存在 $\\alpha\\in\\Lambda$ 使得 $n_\\alpha\\mid PQ$ 在 $D$ 中成立。",
+      "title": "Alvir 关于压缩零因子图中基元素乘积的猜想 13"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-214222-7E9D-AlvirCompressedZeroDivisorGraphBasisProducts",
+  "review_scope": {
+    "boundary_cases": "The zero ideal has no cover of the displayed form. The whole-ring ideal has empty graph. A unit product or a product in the ideal fails the vertex test, and equality of annihilators rules out self-loops.",
+    "correspondence": {
+      "conclusion": "The first conjunct gives equality of vertex sets by requiring a finite basis product in each vertex class. The second conjunct gives both directions of the divisibility criterion for adjacency.",
+      "correspondence": "Surjectivity of the quotient map identifies annihilator equality with a test on every lift. Ideal membership detects zero in the quotient and the cover equivalence translates that membership into divisibility.",
+      "definitions": "Page 1 uses annihilator classes of nonzero zero-divisors and defines edges by vanishing products between distinct classes. Page 7 Definition 2 provides one representative of each eligible associate class.",
+      "hypotheses": "The domain is a UFD, the quotient uses an arbitrary ideal with an irredundant set union of nonzero principal ideals, and the basis ranges over every allowed choice of representatives.",
+      "reviewer": "site-review-TF2e6KJ_D2PwNMfKwFB28sUnArH_2s7dC-u8-S_uWOA",
+      "scope": "The target covers the entire vertex and edge construction in Conjecture 13 under the paper's page 1 graph convention. Theorem 6 supplies principal-ideal context and the neighboring conjectures ask separate questions.",
+      "source_statement": "Alvir's Conjecture 13 on page 7 describes the vertices represented by products of zero-divisor basis elements and the edges detected by a cover generator dividing the combined product."
+    },
+    "dependencies": "The interpretation uses UFD factorization, quotient surjectivity, the kernel ideal, Definition 2 and the page 1 graph convention. Theorem 6 explains the source context and neither neighboring conjecture is an assumption.",
+    "domains": "Both the UFD carrier and the index type are arbitrary in their Lean universes. The hypotheses admit infinite covers and the products used to represent vertices are finite.",
+    "nonvacuity": "In the integer domain with ideal generated by 12, the singleton cover and positive divisor representatives satisfy the assumptions. The distinct classes of 4 and 9 are adjacent and the distinct classes of 2 and 3 are nonadjacent.",
+    "preparer": "site-publication-34f8726cc4dd0eaee6de5d0b74e488dfa084805f",
+    "reviewer": "site-review-TF2e6KJ_D2PwNMfKwFB28sUnArH_2s7dC-u8-S_uWOA",
+    "source_sha256": "f7c2dd66d5bab110ffe1289ea63cb80163972fb52a4b70e84402bda29b896731",
+    "target_digest": "82a09b3987c072109ae949c0739e9dbfa3eb77c5069b936fc4e8183e6afd8dc8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rachael Alvir"
+    ],
+    "locator": "Section 4, Conjecture 13 and Definition 2, page 7. The graph is defined on page 1 and the principal-ideal case is Theorem 6 on pages 4–5.",
+    "path": "README.md",
+    "prior_credit": "Rachael Alvir proved the principal-ideal construction in Theorem 6 and proposed the extension to general ideals in Conjecture 13.",
+    "revision": "34f8726cc4dd0eaee6de5d0b74e488dfa084805f",
+    "sha256": "f7c2dd66d5bab110ffe1289ea63cb80163972fb52a4b70e84402bda29b896731"
+  },
+  "source_digest": "f7c2dd66d5bab110ffe1289ea63cb80163972fb52a4b70e84402bda29b896731",
+  "sources": {
+    "README.md": {
+      "sha256": "f7c2dd66d5bab110ffe1289ea63cb80163972fb52a4b70e84402bda29b896731"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u v\n\n/-- The image of `a` is a nonzero zero-divisor in `D ⧸ I`. -/\ndef Alvir.IsVertex {D : Type u} [CommRing D] (I : Ideal D) (a : D) : Prop :=\n  a ∉ I ∧ ∃ b : D, b ∉ I ∧ a * b ∈ I\n\n/-- Equality of quotient annihilators, expressed on lifts to `D`. -/\ndef Alvir.SameAnnihilator {D : Type u} [CommRing D] (I : Ideal D) (a b : D) : Prop :=\n  ∀ t : D, a * t ∈ I ↔ b * t ∈ I\n\n/-- One representative per associate class of divisors outside `I`, as in Definition 2. -/\ndef Alvir.IsBasis {D : Type u} [CommRing D] {ι : Type v}\n    (I : Ideal D) (n : ι → D) (B : Set D) : Prop :=\n  (∀ d ∈ B, d ∉ I ∧ ∃ i : ι, d ∣ n i) ∧\n    (∀ d : D, d ∉ I → (∃ i : ι, d ∣ n i) → ∃ e ∈ B, Associated d e) ∧\n    (∀ d ∈ B, ∀ e ∈ B, Associated d e → d = e)\n\n/-- Alvir, arXiv:1508.02432v1, Conjecture 13, with the graph convention of page 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (D : Type u) [CommRing D] [IsDomain D] [UniqueFactorizationMonoid D]\n    (I : Ideal D) (ι : Type v) (n : ι → D) (B : Set D),\n    (∀ i : ι, n i ≠ 0) →\n    (∀ a : D, a ∈ I ↔ ∃ i : ι, n i ∣ a) →\n    (∀ i j : ι, n i ∣ n j → i = j) →\n    Alvir.IsBasis I n B →\n    (∀ a : D, Alvir.IsVertex I a ↔\n      ∃ ds : List D, (∀ d ∈ ds, d ∈ B) ∧\n        Alvir.IsVertex I ds.prod ∧ Alvir.SameAnnihilator I a ds.prod) ∧\n    (∀ ds bs : List D,\n      (∀ d ∈ ds, d ∈ B) → (∀ b ∈ bs, b ∈ B) →\n      Alvir.IsVertex I ds.prod → Alvir.IsVertex I bs.prod →\n      ¬ Alvir.SameAnnihilator I ds.prod bs.prod →\n      (ds.prod * bs.prod ∈ I ↔ ∃ i : ι, n i ∣ ds.prod * bs.prod))\n",
+    "state": "preparing",
+    "target_digest": "82a09b3987c072109ae949c0739e9dbfa3eb77c5069b936fc4e8183e6afd8dc8"
+  },
+  "target_id": "proposition"
+}
