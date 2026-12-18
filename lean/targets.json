@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-214222-7E9D-AlvirCompressedZeroDivisorGraphBasisProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "82a09b3987c072109ae949c0739e9dbfa3eb77c5069b936fc4e8183e6afd8dc8",
+      "source": {
+        "revision": "57140c92e72d45c3a86af7ced92412bd6cfd73d7",
+        "path": "README.md",
+        "sha256": "ba0ff9ecfac3309dc031531fffed5696e3f2f3821e4ee3be0e764539755bfc4f",
+        "authors": [
+          "Rachael Alvir"
+        ],
+        "locator": "Section 4, Conjecture 13 and Definition 2, page 7. The graph is defined on page 1 and the principal-ideal case is Theorem 6 on pages 4–5.",
+        "prior_credit": "Rachael Alvir proved the principal-ideal construction in Theorem 6 and proposed the extension to general ideals in Conjecture 13."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every choice of $D$, $I$, $(n_\\alpha)_{\\alpha\\in\\Lambda}$ and $B$ as in the assumptions, let $\\phi:D\\to D/I$ be the quotient map and write $[a]$ for the annihilator class of $\\phi(a)$. Let $\\mathcal P_B$ be the set of all finite products of elements of $B$, with repetition allowed and the empty product equal to $1$. Does the following vertex and edge description always hold?\n\nThe vertex set is exactly\n$$\nV\\bigl(\\Gamma^C(D/I)\\bigr)=\\{[P]\\mid P\\in\\mathcal P_B,\\ P\\notin I,\\ \\exists t\\in D\\setminus I,\\ Pt\\in I\\}.\n$$\nFor every two products $P,Q\\in\\mathcal P_B$ whose classes are distinct vertices, $[P]$ and $[Q]$ are adjacent if and only if $n_\\alpha\\mid PQ$ in $D$ for some $\\alpha\\in\\Lambda$.",
+          "title": "Alvir’s Conjecture 13 on basis products in compressed zero-divisor graphs",
+          "value": "A factorization description would recover the vertices and edges from a principal-ideal cover of the quotient ideal. The statement specifies which products give vertices and how to identify products with the same annihilator."
+        },
+        "zh": {
+          "statement": "对每组满足假设的 $D$、$I$、$(n_\\alpha)_{\\alpha\\in\\Lambda}$ 和 $B$，令 $\\phi:D\\to D/I$ 为商映射，用 $[a]$ 表示 $\\phi(a)$ 按零化子相等划分所得的等价类。令 $\\mathcal P_B$ 为 $B$ 中元素的所有有限乘积构成的集合，允许重复使用元素，空积为 $1$。以下顶点和边的描述是否总成立？\n\n顶点集合恰为\n$$\nV\\bigl(\\Gamma^C(D/I)\\bigr)=\\{[P]\\mid P\\in\\mathcal P_B,\\ P\\notin I,\\ \\exists t\\in D\\setminus I,\\ Pt\\in I\\}.\n$$\n对任意 $P,Q\\in\\mathcal P_B$，若 $[P]$ 和 $[Q]$ 是不同的顶点，则它们相邻当且仅当存在 $\\alpha\\in\\Lambda$ 使得 $n_\\alpha\\mid PQ$ 在 $D$ 中成立。",
+          "title": "Alvir 关于压缩零因子图中基元素乘积的猜想 13",
+          "value": "因式分解给出的描述可用主理想覆盖来确定商环压缩零因子图的顶点和边。题面明确了哪些乘积给出顶点，以及何时将零化子相同的乘积视为同一顶点。"
+        }
+      }
+    }
+  }
 }
